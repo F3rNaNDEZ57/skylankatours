@@ -1,0 +1,158 @@
+    <!-- GUEST REVIEWS (cards come from content/reviews; only published ones are shown) -->
+    <section id="reviews" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-brand-red font-bold text-xs uppercase tracking-widest">Guest Reviews</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1">
+                        What Our Guests Say
+                    </h2>
+                    {% if reviewStats.count > 0 %}
+                    <p class="text-slate-600 mt-2 flex items-center gap-2" id="review-summary">
+                        <span class="text-brand-gold font-bold">★ {{ reviewStats.average.toFixed(1) }}</span>
+                        <span>·</span>
+                        <span>{{ reviewStats.count }} review{% if reviewStats.count != 1 %}s{% endif %}</span>
+                    </p>
+                    {% endif %}
+                </div>
+                {% set googleUrl = settings.googleReviewUrl | safeUrl %}
+                {% if googleUrl %}
+                <a href="{{ googleUrl }}" target="_blank" rel="noopener noreferrer"
+                   class="bg-slate-900 hover:bg-brand-red text-white text-xs font-bold px-5 py-3 rounded-xl flex items-center gap-2 shadow transition self-start md:self-auto">
+                    <i class="fa-brands fa-google"></i>
+                    <span>Review us on Google</span>
+                </a>
+                {% endif %}
+            </div>
+
+            {% if reviews.length %}
+            <div id="review-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 items-start">
+                {% for review in reviews %}
+                <article class="review-card bg-slate-50 rounded-3xl border border-slate-200/80 p-6 hover:shadow-2xl hover:border-brand-red/40 transition-all duration-300 flex flex-col gap-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="text-brand-gold text-sm flex gap-0.5" role="img" aria-label="{{ review.rating }} out of 5 stars">
+                            {% for n in range(1, 6) %}<i class="{% if n <= review.rating %}fa-solid{% else %}fa-regular{% endif %} fa-star" aria-hidden="true"></i>{% endfor %}
+                        </div>
+                        {% set when = review.date | monthYear %}
+                        {% if when %}<span class="text-[11px] text-slate-400 font-medium">{{ when }}</span>{% endif %}
+                    </div>
+
+                    <div>
+                        <p class="review-text text-sm text-slate-700 leading-relaxed whitespace-pre-line line-clamp-6">{{ review.text }}</p>
+                        <button type="button" class="review-more hidden mt-2 text-xs font-bold text-brand-red hover:underline" aria-expanded="false">Read more</button>
+                    </div>
+
+                    {% if review.photo %}
+                    <div class="rounded-2xl overflow-hidden bg-slate-200 h-44">
+                        {% image review.photo, "Photo shared by " + review.name, "w-full h-full object-cover", "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" %}
+                    </div>
+                    {% endif %}
+
+                    {% set ytId = review.video | youtubeId %}
+                    {% if ytId %}
+                    {% set isShort = review.video | youtubeIsShort %}
+                    <div class="yt-lite relative w-full overflow-hidden rounded-2xl bg-slate-900 {% if isShort %}aspect-[9/16] max-w-[260px] mx-auto{% else %}aspect-video{% endif %}" data-yt-id="{{ ytId }}" data-ratio="{% if isShort %}9:16{% else %}16:9{% endif %}">
+                        <button type="button" class="yt-lite-play group absolute inset-0 w-full h-full" aria-label="Play video review from {{ review.name }}">
+                            <img src="https://i.ytimg.com/vi/{{ ytId }}/hqdefault.jpg" alt="" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                            <span class="absolute inset-0 bg-slate-900/30 group-hover:bg-slate-900/10 transition"></span>
+                            <span class="absolute inset-0 flex items-center justify-center">
+                                <span class="w-16 h-16 rounded-full bg-brand-red text-white flex items-center justify-center text-2xl shadow-xl group-hover:scale-110 transition">
+                                    <i class="fa-solid fa-play ml-1"></i>
+                                </span>
+                            </span>
+                        </button>
+                    </div>
+                    {% endif %}
+
+                    <div class="mt-auto pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-display font-bold text-slate-900 text-sm">{{ review.name }}</div>
+                            {% if review.country %}<div class="text-xs text-slate-500">{{ review.country }}</div>{% endif %}
+                        </div>
+                        {% if review.source == "google" %}
+                        <span class="text-[11px] font-semibold text-slate-500 flex items-center gap-1"><i class="fa-brands fa-google"></i> Google</span>
+                        {% elif review.source == "whatsapp" %}
+                        <span class="text-[11px] font-semibold text-slate-500 flex items-center gap-1"><i class="fa-brands fa-whatsapp text-emerald-500"></i> WhatsApp</span>
+                        {% elif review.source == "in-person" %}
+                        <span class="text-[11px] font-semibold text-slate-500 flex items-center gap-1"><i class="fa-solid fa-handshake"></i> In person</span>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div id="review-empty" class="max-w-2xl mx-auto text-center bg-slate-50 rounded-3xl border border-slate-200/80 p-8 sm:p-10">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-red/10 text-brand-red flex items-center justify-center text-2xl mb-4">
+                    <i class="fa-regular fa-star"></i>
+                </div>
+                <p class="font-display font-bold text-xl text-slate-900">No reviews yet</p>
+                <p class="text-slate-600 text-sm mt-2">Travelled with us? We would love to hear about it. <a href="#review-form" class="font-bold text-brand-red hover:underline">Be the first to leave a review!</a></p>
+            </div>
+            {% endif %}
+
+            <!-- Leave a review -->
+            <div id="review-form" class="mt-14 max-w-2xl mx-auto bg-slate-50 rounded-3xl border border-slate-200/80 shadow-xl p-6 sm:p-10">
+                <h3 class="font-display font-bold text-2xl text-slate-900">Leave a Review</h3>
+                <p class="text-xs text-slate-500 mt-1 mb-6">Tell us about your journey. Your review will appear on the website after we have checked it.</p>
+
+                <form id="reviewForm" class="space-y-4" novalidate>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="rvName" class="block text-xs font-semibold text-slate-600 mb-1">Your Name *</label>
+                            <input type="text" id="rvName" name="name" required minlength="2" maxlength="60" autocomplete="name" placeholder="e.g., Anna Schmidt"
+                                   class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none">
+                        </div>
+                        <div>
+                            <label for="rvCountry" class="block text-xs font-semibold text-slate-600 mb-1">Country (optional)</label>
+                            <input type="text" id="rvCountry" name="country" maxlength="40" autocomplete="country-name" placeholder="e.g., Germany"
+                                   class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none">
+                        </div>
+                    </div>
+
+                    <fieldset>
+                        <legend class="block text-xs font-semibold text-slate-600 mb-1">Your Rating *</legend>
+                        <div class="star-picker" id="rvRating">
+                            {% for n in [5, 4, 3, 2, 1] %}
+                            <input type="radio" name="rating" id="rvStar{{ n }}" value="{{ n }}" required>
+                            <label for="rvStar{{ n }}" title="{{ n }} star{% if n > 1 %}s{% endif %}"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">{{ n }} star{% if n > 1 %}s{% endif %}</span></label>
+                            {% endfor %}
+                        </div>
+                    </fieldset>
+
+                    <div>
+                        <label for="rvText" class="block text-xs font-semibold text-slate-600 mb-1">Your Review *</label>
+                        <textarea id="rvText" name="text" rows="5" required minlength="10" maxlength="1500" placeholder="What did you enjoy most about your trip?"
+                                  class="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-brand-red focus:border-brand-red outline-none"></textarea>
+                        <div class="text-[11px] text-slate-400 mt-1 text-right"><span id="rvCount">0</span> / 1500</div>
+                    </div>
+
+                    <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
+                        <input type="checkbox" id="rvConsent" name="consent" required class="mt-0.5 w-4 h-4 accent-brand-red shrink-0">
+                        <span>I agree that my name, country and review may be shown on this website.</span>
+                    </label>
+
+                    {# Honeypot: real visitors never see or fill this. Bots usually do. #}
+                    <div aria-hidden="true" class="absolute -left-[9999px] w-px h-px overflow-hidden">
+                        <label for="rvWebsite">Leave this field empty</label>
+                        <input type="text" id="rvWebsite" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    {% if tech.reviewsEndpoint and tech.turnstileSiteKey %}
+                    <div id="rvTurnstile" class="cf-turnstile"></div>
+                    {% endif %}
+
+                    <p id="rvError" role="alert" class="hidden text-sm font-medium text-rose-600"></p>
+
+                    <button type="submit" id="rvSubmit" class="w-full bg-gradient-to-r from-brand-red to-rose-600 hover:from-brand-darkRed hover:to-rose-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-brand-red/30 flex items-center justify-center gap-2 transition transform active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed">
+                        {% if tech.reviewsEndpoint %}
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Review</span>
+                        {% else %}
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Send Review via WhatsApp</span>
+                        {% endif %}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>

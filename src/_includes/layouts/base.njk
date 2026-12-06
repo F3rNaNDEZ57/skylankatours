@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ settings.businessName }} | Island-wide Travel & Chauffeur Sri Lanka</title>
+    {% if tech.siteUrl %}<link rel="canonical" href="{{ tech.siteUrl }}">{% endif %}
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Site styles (Tailwind, built by `npm run build`) -->
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-red selection:text-white">
+
+{{ content | safe }}
+
+    <!-- Floating Quick-Action WhatsApp Button -->
+    <a href="https://wa.me/{{ settings.whatsapp }}?text=Hello%20Sky%20Lanka%20Tours!%20I%20would%20like%20to%20book%20a%20vehicle." 
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp"
+       class="fixed bottom-5 right-5 z-50 bg-emerald-500 hover:bg-emerald-400 text-white w-14 h-14 rounded-full shadow-2xl shadow-emerald-500/40 flex items-center justify-center text-3xl transition transform hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Custom Toast Notification Modal (No alert() used) -->
+    <div id="toastModal" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white border border-slate-700 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toastText">Action completed!</span>
+    </div>
+
+    {# Everything the scripts need to know about the business. #}
+    {%- set site = {
+        businessName: settings.businessName,
+        registrationNo: settings.registrationNo,
+        address: settings.address,
+        phones: settings.phones,
+        whatsapp: settings.whatsapp,
+        whatsappDisplay: settings.whatsappDisplay,
+        email: settings.email,
+        googleReviewUrl: settings.googleReviewUrl,
+        currency: fares.currency,
+        reviewsEndpoint: tech.reviewsEndpoint,
+        turnstileSiteKey: tech.turnstileSiteKey
+    } %}
+    <script>window.SITE = {{ site | jsonScript | safe }};</script>
+    <script src="/js/main.js" defer></script>
+    <script src="/js/reviews.js" defer></script>
+</body>
+</html>

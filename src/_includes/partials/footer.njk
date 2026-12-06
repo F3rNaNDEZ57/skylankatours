@@ -1,0 +1,29 @@
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 border-t border-slate-900 text-slate-400 py-10 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="font-display font-bold text-white text-sm">{{ settings.businessName }}</span>
+                {% if settings.registrationNo %}
+                <span>•</span>
+                <span>Reg: No: {{ settings.registrationNo }}</span>
+                {% endif %}
+            </div>
+            {# Social links only appear when the owner has added some in the CMS. #}
+            {% if settings.socials.length %}
+            <div class="flex items-center gap-4 text-base">
+                {% for social in settings.socials %}
+                {% set icon = ui.socialIcons[social.platform] %}
+                {% set href = social.url | safeUrl %}
+                {% if icon and href %}
+                <a href="{{ href }}" target="_blank" rel="noopener noreferrer" aria-label="{{ icon.label }}" class="hover:text-white transition">
+                    <i class="{{ icon.fa }}"></i>
+                </a>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="text-center sm:text-right">
+                Proprietor: <span class="text-white font-medium">Rasika Withanage</span>{% if settings.address %} | {{ settings.address }}.{% endif %}
+            </div>
+        </div>
+    </footer>

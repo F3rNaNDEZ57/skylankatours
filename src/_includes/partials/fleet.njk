@@ -1,0 +1,67 @@
+    <!-- VEHICLE FLEET SHOWCASE (cards come from content/vehicles) -->
+    <section id="fleet" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-brand-red font-bold text-xs uppercase tracking-widest">Our Signature Fleet</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1">
+                        Every Vehicle for Every Journey
+                    </h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl">
+                        From solo airport drops and luxury wedding hires to large group pilgrimages and corporate excursions, our fleet is fully air-conditioned, insured, and chauffeur-driven.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons (a category with no vehicles gets no button) -->
+                {% if vehicles.length %}
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-filter="all" class="fleet-filter-btn active bg-brand-navy text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">All Vehicles</button>
+                    {% for cat in ui.fleetCategories %}
+                    {% if fleetCategoriesInUse[cat.key] %}
+                    <button type="button" data-filter="{{ cat.key }}" class="fleet-filter-btn bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl transition">{{ cat.label }}</button>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+                {% for vehicle in vehicles %}
+                <div data-category="{{ vehicle.category }}" class="fleet-card group bg-slate-50 rounded-3xl overflow-hidden border border-slate-200/80 hover:shadow-2xl hover:border-brand-red/40 transition-all duration-300 flex flex-col">
+                    <div class="relative h-52 overflow-hidden bg-slate-900">
+                        {% image vehicle.image, vehicle.name, "w-full h-full object-cover group-hover:scale-105 transition duration-500", "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw", "https://placehold.co/600x400/" + ui.fallbackColors[vehicle.category] + "/FFFFFF?text=" + (vehicle.name | urlencode) %}
+                        {% if vehicle.badge %}
+                        <span class="absolute top-3 left-3 {{ ui.vehicleBadgeColors[vehicle.badgeColor] or ui.vehicleBadgeColors.navy }} text-xs px-3 py-1 rounded-full">
+                            {{ vehicle.badge }}
+                        </span>
+                        {% endif %}
+                        {% if vehicle.seats %}
+                        <span class="absolute bottom-3 right-3 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded-lg shadow">
+                            {{ vehicle.seats }}
+                        </span>
+                        {% endif %}
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-slate-900">{{ vehicle.name }}</h3>
+                            {% if vehicle.subtitle %}<p class="text-xs text-slate-500 mt-1">{{ vehicle.subtitle }}</p>{% endif %}
+                            {% if vehicle.features.length %}
+                            <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                                {% for feature in vehicle.features %}
+                                {% set icon = ui.featureIcons[feature.icon] or ui.featureIcons.check %}
+                                <li class="flex items-center gap-2"><i class="{{ icon.fa }} {{ icon.color }}"></i> {{ feature.text }}</li>
+                                {% endfor %}
+                            </ul>
+                            {% endif %}
+                        </div>
+                        <button type="button" data-vehicle="{{ vehicle.bookingLabel }}"
+                                class="fleet-book-btn mt-6 w-full bg-slate-900 hover:bg-brand-red text-white text-xs font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                            <span>{{ vehicle.buttonText }}</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>

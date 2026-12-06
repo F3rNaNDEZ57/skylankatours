@@ -1,0 +1,30 @@
+    <!-- Top Information Bar -->
+    <div class="bg-brand-navy text-slate-300 text-xs py-2.5 px-4 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-4">
+                {% if settings.registrationNo %}
+                <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+                    <i class="fa-solid fa-certificate"></i> Reg: No: {{ settings.registrationNo }}
+                </span>
+                {% endif %}
+                {% if settings.address %}
+                <span class="hidden md:inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-location-dot text-brand-red"></i> {{ settings.address }}
+                </span>
+                {% endif %}
+            </div>
+            <div class="flex items-center space-x-4 ml-auto sm:ml-0">
+                {% for phone in settings.phones %}
+                {% set icon = ui.phoneIconsTop[loop.index0 % 2] %}
+                <a href="{{ phone.tel }}" class="hover:text-white transition flex items-center gap-1.5">
+                    <i class="{{ icon.fa }} {{ icon.color }}"></i> {{ phone.number }}
+                </a>
+                {% endfor %}
+                {% if settings.whatsapp %}
+                <a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> {{ settings.whatsappDisplay }}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>

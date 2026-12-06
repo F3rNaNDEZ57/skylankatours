@@ -1,0 +1,101 @@
+    <!-- INTERACTIVE TRIP DISTANCE & FARE ESTIMATOR (rates and routes come from content/fares.json) -->
+    <section id="estimator" class="py-20 bg-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-10 lg:p-12">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="text-brand-red font-bold text-xs uppercase tracking-widest">Transparent Pricing</span>
+                        <h2 class="font-display font-extrabold text-3xl text-slate-900">
+                            Interactive Trip Cost Estimator
+                        </h2>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Plan your travel budget in seconds. Select your vehicle category and approximate round-trip distance, or choose one of our popular routes from Kahawatta / Colombo to estimate your trip cost.
+                        </p>
+
+                        <!-- Popular Route Preset Pills -->
+                        {% if fares.routes.length %}
+                        <div class="pt-2">
+                            <span class="text-xs font-bold text-slate-500 uppercase block mb-2.5">Quick Popular Route Presets:</span>
+                            <div class="flex flex-wrap gap-2">
+                                {% for route in fares.routes %}
+                                <button type="button" data-route="{{ route.name }}" data-km="{{ route.km }}" class="route-preset text-xs bg-slate-100 hover:bg-brand-sky hover:text-white text-slate-700 font-semibold px-3.5 py-2 rounded-xl transition">
+                                    {% if route.emoji %}{{ route.emoji }} {% endif %}{{ route.name }} (~{{ route.km }} km)
+                                </button>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <!-- Why Choose Sky Lanka Checklist -->
+                        <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100 text-xs font-medium text-slate-700">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                                <span>Government Reg: {{ settings.registrationNo }}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                                <span>Experienced Courteous Drivers</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                                <span>Well-Maintained Clean Fleet</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                                <span>24/7 Emergency Support</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Panel -->
+                    <div class="lg:col-span-6 bg-slate-900 text-white p-6 sm:p-8 rounded-2xl space-y-6">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                            <div>
+                                <div class="text-xs text-slate-400">Selected Route</div>
+                                <div id="calcRouteLabel" class="font-display font-bold text-lg text-sky-400">Custom Distance Trip</div>
+                            </div>
+                            <i class="fa-solid fa-calculator text-2xl text-brand-red"></i>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2">1. Select Vehicle Type</label>
+                            <select id="calcVehicle" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:ring-2 focus:ring-brand-red outline-none">
+                                {% for rate in fares.rates %}
+                                <option value="{{ rate.ratePerKm }}">{{ rate.label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-2">
+                                <span class="text-slate-300">2. Estimated Distance (km)</span>
+                                <span id="distanceDisplay" class="text-amber-400 font-bold text-sm">145 km</span>
+                            </div>
+                            <input type="range" id="calcDistance" min="20" max="1000" step="5" value="145"
+                                   class="w-full accent-brand-red cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>20 km (Local)</span>
+                                <span>500 km</span>
+                                <span>1000 km (Multi-day)</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs text-slate-400">Estimated Guide Rate (LKR)</div>
+                                <div id="estimatedPrice" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400 mt-0.5">
+                                    {% if fares.rates.length %}{{ fares.currency }} {{ (fares.rates[0].ratePerKm * 145) | formatNumber }}{% endif %}
+                                </div>
+                                {% if fares.note %}<div class="text-[11px] text-slate-400 mt-0.5">{{ fares.note }}</div>{% endif %}
+                            </div>
+                            <button type="button" id="sendEstimateBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 py-3 rounded-xl flex items-center gap-2 shrink-0 transition">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Confirm Exact Price
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>

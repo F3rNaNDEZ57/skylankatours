@@ -1,0 +1,17 @@
+{
+  "currency": "Rs.",
+  "rates": [
+    { "label": "Executive Sedan Car (Axio / Prius / Grace)", "ratePerKm": 130 },
+    { "label": "Toyota KDH Flat Roof Van (6–9 Pax)", "ratePerKm": 185 },
+    { "label": "Toyota KDH Highroof Van (10–14 Pax)", "ratePerKm": 220 },
+    { "label": "VIP Luxury / Wedding Car (BMW / Premio)", "ratePerKm": 260 },
+    { "label": "Luxury A/C Tourist Coach Bus (29–45 Pax)", "ratePerKm": 360 }
+  ],
+  "routes": [
+    { "name": "Kahawatta to BIA Airport", "km": 145, "emoji": "✈️" },
+    { "name": "Kahawatta to Colombo City", "km": 115, "emoji": "🏙️" },
+    { "name": "Kahawatta to Kataragama / Yala", "km": 160, "emoji": "🐘" },
+    { "name": "3-Day Hill Country Round Tour", "km": 480, "emoji": "⛰️" }
+  ],
+  "note": "*Final rate depends on highway tolls & waiting hours."
+}

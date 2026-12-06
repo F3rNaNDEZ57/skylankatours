@@ -1,0 +1,11 @@
+{
+  "name": "Ben Fixture",
+  "country": "UK",
+  "rating": 4,
+  "date": "2026-10-05",
+  "text": "Great trip. <script>alert(1)</script> Fixture review B.",
+  "photo": "",
+  "video": "",
+  "source": "whatsapp",
+  "published": true
+}

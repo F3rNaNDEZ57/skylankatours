@@ -1,0 +1,119 @@
+    <!-- CONTACT & DIRECT INQUIRY SECTION -->
+    <section id="contact" class="py-20 bg-slate-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Info Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brand-red font-bold text-xs uppercase tracking-widest">Get In Touch 24/7</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl">
+                        Ready to Hit the Road?
+                    </h2>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Whether you need an urgent cab in Kahawatta or Ratnapura, an airport pickup at midnight, or a luxury coach for an annual trip, call or WhatsApp Rasika Withanage directly.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        {% if settings.phones.length %}
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                            <div class="w-11 h-11 rounded-xl bg-brand-red/20 text-brand-red flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Direct Hotlines</div>
+                                {% for phone in settings.phones %}
+                                <a href="{{ phone.tel }}" class="block font-display font-bold text-lg hover:text-brand-red transition">{{ phone.number }}{% if phone.label %} ({{ phone.label }}){% endif %}</a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if settings.whatsapp %}
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 text-xl">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">WhatsApp 24/7 Booking Desk</div>
+                                <a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener noreferrer" class="block font-display font-bold text-lg text-emerald-400 hover:underline">
+                                    {{ settings.whatsappDisplay }}
+                                </a>
+                                <span class="text-xs text-slate-400">Send location pins, flight details, or tour dates</span>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if settings.address %}
+                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+                            <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 text-lg">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Head Office Address</div>
+                                <div class="font-semibold text-base">{{ settings.address }}</div>
+                                <div class="text-xs text-slate-400 mt-0.5">Ratnapura District, Sabaragamuwa Province</div>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Direct Message / Email Inquiry Card -->
+                <div class="lg:col-span-7">
+                    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10">
+                        <h3 class="font-display font-bold text-2xl mb-2">Send a Tour or Hire Inquiry</h3>
+                        <p class="text-xs text-slate-400 mb-6">Fill out your trip details below to generate an instant WhatsApp or Email booking request.</p>
+
+                        <form id="contactInquiryForm" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name *</label>
+                                    <input type="text" id="inqName" required placeholder="e.g., Kasun Perera" 
+                                           class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:ring-2 focus:ring-brand-red outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Phone / WhatsApp Number *</label>
+                                    <input type="tel" id="inqPhone" required placeholder="e.g., 077 123 4567" 
+                                           class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:ring-2 focus:ring-brand-red outline-none">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Preferred Vehicle</label>
+                                    <select id="inqVehicle" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:ring-2 focus:ring-brand-red outline-none">
+                                        {% for vehicle in vehicles %}
+                                        <option value="{{ vehicle.name }}">{{ vehicle.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Travel Date(s)</label>
+                                    <input type="text" id="inqDates" placeholder="e.g., 15 Nov - 18 Nov (4 Days)" 
+                                           class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:ring-2 focus:ring-brand-red outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Trip Route / Special Requirements *</label>
+                                <textarea id="inqMessage" rows="3" required placeholder="Tell us your pickup location, destinations, number of passengers, or wedding hire details..."
+                                          class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:ring-2 focus:ring-brand-red outline-none"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 transition">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    <span>Send via WhatsApp ({{ settings.whatsappDisplay }})</span>
+                                </button>
+                                <button type="button" id="sendEmailBtn" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 border border-slate-700 transition">
+                                    <i class="fa-solid fa-envelope text-sky-400"></i>
+                                    <span>Send via Email</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>

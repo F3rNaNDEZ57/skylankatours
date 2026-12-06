@@ -1,0 +1,379 @@
+# Pages CMS configuration (app.pagescms.org).
+# Every field below is read by the website templates, and every value the
+# templates read is listed here.
+
+media:
+  - name: photos
+    label: Photos
+    input: src/images/uploads
+    output: /images/uploads
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  # ---------------------------------------------------------------- Reviews
+  - name: reviews
+    label: Reviews
+    type: collection
+    path: content/reviews
+    format: json
+    filename: '{year}-{month}-{day}-{primary}.json'
+    view:
+      fields: [name, rating, date, published]
+      primary: name
+      sort: [date, name]
+      search: [name, country]
+      default: { sort: date, order: desc }
+    fields:
+      - name: name
+        label: Customer name
+        type: string
+        required: true
+        options: { minlength: 2, maxlength: 60 }
+      - name: country
+        label: Country (optional)
+        type: string
+        options: { maxlength: 40 }
+      - name: rating
+        label: Stars (1-5)
+        type: select
+        required: true
+        default: 5
+        options:
+          values:
+            - { value: 5, label: '★★★★★ 5' }
+            - { value: 4, label: '★★★★ 4' }
+            - { value: 3, label: '★★★ 3' }
+            - { value: 2, label: '★★ 2' }
+            - { value: 1, label: '★ 1' }
+      - name: date
+        label: Date of the review
+        description: The day the customer gave the review.
+        type: date
+        required: true
+      - name: text
+        label: What the customer wrote
+        description: Copy the customer's words here. Do not put web links in the text.
+        type: text
+        required: true
+      - name: photo
+        label: Customer photo (optional)
+        description: Only add a photo if the customer said it is OK to show it.
+        type: image
+        options: { media: photos }
+      - name: video
+        label: YouTube video link (optional)
+        description: Upload the video to YouTube first, then paste the link here. Only add a video if the customer said it is OK.
+        type: string
+      - name: source
+        label: Where did this review come from?
+        type: select
+        default: whatsapp
+        options:
+          values:
+            - { value: website, label: Website form }
+            - { value: whatsapp, label: WhatsApp }
+            - { value: google, label: Google }
+            - { value: in-person, label: In person }
+            - { value: other, label: Other }
+      - name: published
+        label: Show on website
+        description: Reviews sent from the website arrive switched OFF. Read them, then switch this ON to show the review on the website. If a review is spam or rude, delete it instead.
+        type: boolean
+        default: true
+
+  # --------------------------------------------------------------- Vehicles
+  - name: vehicles
+    label: Vehicles
+    type: collection
+    path: content/vehicles
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [name, category, order, published]
+      primary: name
+      sort: [order, name]
+      search: [name]
+      default: { sort: order, order: asc }
+    fields:
+      - name: name
+        label: Vehicle name
+        type: string
+        required: true
+      - name: subtitle
+        label: Models (small line under the name)
+        description: For example "Axio / Premio / Prius".
+        type: string
+      - name: category
+        label: Type of vehicle
+        description: This decides which filter button the vehicle appears under.
+        type: select
+        required: true
+        default: car
+        options:
+          values:
+            - { value: car, label: Car / VIP car }
+            - { value: van, label: Van }
+            - { value: bus, label: Bus / coach }
+      - name: image
+        label: Vehicle photo
+        description: Tap to choose a photo from your phone.
+        type: image
+        options: { media: photos }
+      - name: badge
+        label: Label on the top of the photo
+        description: A short label such as "Most Popular for Tours". Leave empty for none.
+        type: string
+      - name: badgeColor
+        label: Label colour
+        type: select
+        default: navy
+        options:
+          values:
+            - { value: navy, label: Dark blue }
+            - { value: sky, label: Light blue }
+            - { value: green, label: Green }
+            - { value: gold, label: Gold }
+      - name: seats
+        label: Seats (shown on the photo)
+        description: For example "6 – 14 Seats". This also appears in the booking drop-down list.
+        type: string
+      - name: features
+        label: Features
+        description: The short list shown on the vehicle card.
+        type: object
+        list: true
+        fields:
+          - name: icon
+            label: Picture
+            type: select
+            default: check
+            options:
+              values:
+                - { value: ac, label: Air conditioning }
+                - { value: tv, label: TV / DVD }
+                - { value: luggage, label: Luggage }
+                - { value: wifi, label: Wi-Fi }
+                - { value: seat, label: Seats }
+                - { value: route, label: Tours / route }
+                - { value: bolt, label: Hybrid / smooth ride }
+                - { value: plane, label: Airport }
+                - { value: briefcase, label: Business / transfers }
+                - { value: driver, label: Driver }
+                - { value: party, label: Celebration / decor }
+                - { value: music, label: Music / sound }
+                - { value: star, label: Star }
+                - { value: shield, label: Safety / insured }
+                - { value: ring, label: Wedding ring }
+                - { value: heart, label: Heart }
+                - { value: check, label: Tick }
+          - name: text
+            label: Feature text
+            type: string
+            required: true
+      - name: buttonText
+        label: Button text
+        description: For example "Book This Coach".
+        type: string
+        default: Book Now
+      - name: order
+        label: Position on page (1 = first)
+        type: number
+        required: true
+        options: { min: 1 }
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true
+
+  # ---------------------------------------------------------- Tour packages
+  - name: tours
+    label: Tour packages
+    type: collection
+    path: content/tours
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [title, duration, order, published]
+      primary: title
+      sort: [order, title]
+      search: [title]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        label: Tour name
+        type: string
+        required: true
+      - name: image
+        label: Tour photo
+        description: Tap to choose a photo from your phone.
+        type: image
+        options: { media: photos }
+      - name: duration
+        label: How long (small line above the name)
+        description: For example "3 to 5 Days • Misty Mountains".
+        type: string
+      - name: badge
+        label: Label on the top of the photo
+        description: For example "Best Seller". Leave empty for none.
+        type: string
+      - name: badgeColor
+        label: Label colour
+        type: select
+        default: red
+        options:
+          values:
+            - { value: red, label: Red }
+            - { value: green, label: Green }
+            - { value: gold, label: Gold }
+      - name: summary
+        label: Tour description
+        type: text
+        required: true
+      - name: highlights
+        label: Highlights (small line at the bottom of the card)
+        description: For example "Car / Van / Bus" or "Chauffeur Guided".
+        type: string
+        list: true
+      - name: highlightIcon
+        label: Picture next to the highlights
+        type: select
+        default: car
+        options:
+          values:
+            - { value: car, label: Car }
+            - { value: van, label: Van }
+            - { value: bus, label: Bus }
+            - { value: sun, label: Sun }
+            - { value: star, label: Star }
+            - { value: check, label: Tick }
+      - name: price
+        label: Price (optional)
+        description: For example "From Rs. 45,000". Leave empty to hide the price.
+        type: string
+      - name: order
+        label: Position on page (1 = first)
+        type: number
+        required: true
+        options: { min: 1 }
+      - name: published
+        label: Show on website
+        type: boolean
+        default: true
+
+  # ------------------------------------------------------------ Single files
+  - name: settings
+    label: Business details
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - name: businessName
+        label: Business name
+        type: string
+        required: true
+      - name: registrationNo
+        label: Registration number
+        description: 'For example "RA/KH/1675". The words "Reg: No:" are added automatically.'
+        type: string
+      - name: address
+        label: Address
+        type: text
+      - name: phones
+        label: Phone numbers
+        description: These appear at the top of the website, on the business card and in the contact section.
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Name for this number
+            description: For example "Landline" or "Mobile".
+            type: string
+          - name: number
+            label: Phone number
+            description: Write it the way you want it shown, for example 045 22 70 404.
+            type: string
+            required: true
+      - name: whatsapp
+        label: WhatsApp number
+        description: Numbers only, with the country code and no spaces or plus sign. For example 94766557391.
+        type: string
+        required: true
+      - name: email
+        label: Email address
+        type: string
+      - name: googleReviewUrl
+        label: Google review link (optional)
+        description: Paste the link where customers can review you on Google. If it is filled in, a "Review us on Google" button appears.
+        type: string
+      - name: socials
+        label: Social media links (optional)
+        description: Add the pages you want to show at the bottom of the website.
+        type: object
+        list: true
+        fields:
+          - name: platform
+            label: Which site
+            type: select
+            required: true
+            options:
+              values:
+                - { value: facebook, label: Facebook }
+                - { value: instagram, label: Instagram }
+                - { value: tiktok, label: TikTok }
+                - { value: youtube, label: YouTube }
+                - { value: tripadvisor, label: Tripadvisor }
+                - { value: google, label: Google }
+          - name: url
+            label: Link to your page
+            type: string
+            required: true
+
+  - name: fares
+    label: Fare estimator
+    type: file
+    path: content/fares.json
+    format: json
+    fields:
+      - name: currency
+        label: Money symbol
+        description: For example "Rs."
+        type: string
+        default: Rs.
+      - name: rates
+        label: Price per kilometre for each vehicle
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Vehicle name
+            type: string
+            required: true
+          - name: ratePerKm
+            label: Price per km
+            type: number
+            required: true
+            options: { min: 0 }
+      - name: routes
+        label: Popular routes (quick buttons)
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Route name
+            description: For example "Kahawatta to Colombo City".
+            type: string
+            required: true
+          - name: km
+            label: Distance (km)
+            type: number
+            required: true
+            options: { min: 20, max: 1000 }
+          - name: emoji
+            label: Small picture (optional)
+            description: One emoji to show before the route name.
+            type: string
+      - name: note
+        label: Small note under the price
+        description: For example "*Final rate depends on highway tolls & waiting hours."
+        type: text

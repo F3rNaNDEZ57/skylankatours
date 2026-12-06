@@ -1,0 +1,8 @@
+node_modules
+_site
+.cache
+.DS_Store
+worker/node_modules
+worker/.dev.vars
+worker/.wrangler
+.claude/

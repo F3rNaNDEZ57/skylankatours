@@ -1,0 +1,17 @@
+{
+  "name": "Toyota KDH Tourist Van",
+  "subtitle": "Flat Roof & Highroof Super GL Models",
+  "category": "van",
+  "badge": "Most Popular for Tours",
+  "badgeColor": "sky",
+  "seats": "6 – 14 Seats",
+  "image": "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=800&q=80",
+  "features": [
+    { "icon": "ac", "text": "Dual A/C with Individual Vents" },
+    { "icon": "seat", "text": "Adjustable Captain & Foldable Seats" },
+    { "icon": "route", "text": "Ideal for Family Tours & Airport Transfers" }
+  ],
+  "buttonText": "Book KDH Van",
+  "order": 2,
+  "published": true
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Luxury & Wedding Cars",
+  "subtitle": "Pearl White BMW / Mercedes / Premio VIP",
+  "category": "car",
+  "badge": "VIP & Weddings",
+  "badgeColor": "gold",
+  "seats": "Chauffeur Driven",
+  "image": "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80",
+  "features": [
+    { "icon": "heart", "text": "Bridal Homecoming & Wedding Packages" },
+    { "icon": "driver", "text": "Uniformed Professional Chauffeur" },
+    { "icon": "party", "text": "Fresh Floral Decor Setup Option" }
+  ],
+  "buttonText": "Inquire VIP Hire",
+  "order": 4,
+  "published": true
+}

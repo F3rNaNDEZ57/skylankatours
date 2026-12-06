@@ -1,0 +1,17 @@
+{
+  "name": "Executive Sedan & Cab",
+  "subtitle": "Axio / Premio / Prius / Grace A/C Cars",
+  "category": "car",
+  "badge": "24/7 Quick Cab",
+  "badgeColor": "green",
+  "seats": "1 – 3 Passengers",
+  "image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80",
+  "features": [
+    { "icon": "bolt", "text": "Smooth Hybrid Comfort & Quiet Cabin" },
+    { "icon": "plane", "text": "Punctual BIA Airport Pickups & Drops" },
+    { "icon": "briefcase", "text": "Point-to-Point Island-wide Transfers" }
+  ],
+  "buttonText": "Book Executive Cab",
+  "order": 3,
+  "published": true
+}

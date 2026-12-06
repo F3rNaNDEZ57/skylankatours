@@ -1,0 +1,26 @@
+{
+  "name": "skylankatours-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:html": "eleventy",
+    "build:css": "tailwindcss -i src/css/input.css -o _site/css/site.css --minify",
+    "build": "npm run build:html && npm run build:css",
+    "dev:html": "eleventy --serve --port=8080",
+    "dev:css": "tailwindcss -i src/css/input.css -o _site/css/site.css --watch",
+    "dev": "(trap \"kill 0\" INT TERM EXIT; npm run dev:css & npm run dev:html & wait)",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1"
+  },
+  "description": "Sky Lanka Tours & Cab Service - editable static site (Eleventy + Tailwind, edited with Pages CMS)",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,15 @@
+name = "skylanka-reviews"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_REPO = "F3rNaNDEZ57/skylankatours"
+GITHUB_BRANCH = "main"
+REVIEWS_PATH = "content/reviews"
+ALLOWED_ORIGINS = "https://f3rnandez57.github.io,http://localhost:8080"
+DRY_RUN = "false"
+
+# Secrets (NOT stored in this file). Set each with `npx wrangler secret put <NAME>`:
+#   GITHUB_TOKEN     - fine-grained GitHub token, this repo only, Contents: Read and write
+#   TURNSTILE_SECRET - secret key of the Cloudflare Turnstile widget
+# For local development put them in .dev.vars (see .dev.vars.example).

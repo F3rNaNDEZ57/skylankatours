@@ -1,0 +1,72 @@
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-50 glass-nav text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo (Recreated from Business Card Globe & Flag Motif) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-400 to-blue-700 flex items-center justify-center shadow-md shadow-sky-500/20 group-hover:scale-105 transition">
+                        <i class="fa-solid fa-earth-asia text-2xl text-white/90"></i>
+                        <span class="absolute -top-1.5 -right-1.5 bg-brand-red text-[9px] font-extrabold px-1.5 py-0.5 rounded text-white tracking-wider shadow">SKY</span>
+                    </div>
+                    <div>
+                        <div class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white flex items-center gap-1.5">
+                            <span class="text-brand-red">SKY LANKA</span> TOURS
+                        </div>
+                        <div class="text-[11px] font-bold tracking-widest uppercase text-sky-400 -mt-1">
+                            &amp; CAB SERVICE
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-200">
+                    <a href="#home" class="hover:text-brand-red transition">Home</a>
+                    <a href="#fleet" class="hover:text-brand-red transition">Our Fleet</a>
+                    <a href="#tours" class="hover:text-brand-red transition">Sri Lanka Tours</a>
+                    <a href="#reviews" class="hover:text-brand-red transition">Reviews</a>
+                    <a href="#estimator" class="hover:text-brand-red transition">Fare Estimator</a>
+                    <a href="#business-card" class="hover:text-brand-red transition">Digital Card</a>
+                    <a href="#contact" class="hover:text-brand-red transition">Contact</a>
+                </nav>
+
+                <!-- CTA Buttons -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="https://wa.me/{{ settings.whatsapp }}?text=Hello%20Sky%20Lanka%20Tours!%20I%20would%20like%20to%20inquire%20about%20a%20vehicle%20booking." 
+                       target="_blank" rel="noopener noreferrer"
+                       class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-lg shadow-emerald-600/25 transition transform hover:-translate-y-0.5">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>WhatsApp Chat</span>
+                    </a>
+                    <a href="#booking-widget" class="bg-brand-red hover:bg-brand-darkRed text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-brand-red/30 transition transform hover:-translate-y-0.5">
+                        Book Now
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden text-slate-200 hover:text-white p-2 rounded-lg focus:outline-none">
+                    <i class="fa-solid fa-bars-staggered text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900/95 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#home" class="block py-2 text-slate-200 hover:text-brand-red font-medium">Home</a>
+            <a href="#fleet" class="block py-2 text-slate-200 hover:text-brand-red font-medium">Our Fleet</a>
+            <a href="#tours" class="block py-2 text-slate-200 hover:text-brand-red font-medium">Sri Lanka Tours</a>
+            <a href="#reviews" class="block py-2 text-slate-200 hover:text-brand-red font-medium">Reviews</a>
+            <a href="#estimator" class="block py-2 text-slate-200 hover:text-brand-red font-medium">Fare Estimator</a>
+            <a href="#business-card" class="block py-2 text-slate-200 hover:text-brand-red font-medium">Official Business Card</a>
+            <a href="#contact" class="block py-2 text-slate-200 hover:text-brand-red font-medium">Contact Us</a>
+            <div class="pt-3 flex flex-col gap-2 border-t border-slate-800">
+                <a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener noreferrer" class="w-full bg-emerald-600 text-white text-center font-semibold py-3 rounded-xl flex justify-center items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp: {{ settings.whatsappDisplay }}
+                </a>
+                {% if settings.callPhone %}
+                <a href="{{ settings.callPhone.tel }}" class="w-full bg-brand-red text-white text-center font-semibold py-3 rounded-xl flex justify-center items-center gap-2">
+                    <i class="fa-solid fa-phone"></i> Call: {{ settings.callPhone.number }}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>

@@ -1,0 +1,17 @@
+{
+  "name": "Luxury Tourist Coach",
+  "subtitle": "King Long / Yutong / Coaster A/C Buses",
+  "category": "bus",
+  "badge": "Group Excursions",
+  "badgeColor": "navy",
+  "seats": "29 – 45 Seats",
+  "image": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
+  "features": [
+    { "icon": "ac", "text": "Full Dual Line A/C & Reclining Seats" },
+    { "icon": "tv", "text": "TV / DVD / Mic & Sound System" },
+    { "icon": "luggage", "text": "Large Undercarriage Luggage Hold" }
+  ],
+  "buttonText": "Book This Coach",
+  "order": 1,
+  "published": true
+}

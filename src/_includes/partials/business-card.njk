@@ -1,0 +1,135 @@
+    <!-- DIGITAL REPLICA OF THEIR OFFICIAL BUSINESS CARD -->
+    <section id="business-card" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-brand-red font-bold text-xs uppercase tracking-widest">Official Credentials</span>
+                <h2 class="font-display font-extrabold text-3xl text-slate-900 mt-1">
+                    Save Our Official Business Card
+                </h2>
+                <p class="text-slate-600 text-sm mt-2">
+                    Click any number below to call directly, or save Rasika Withanage's contact details to your phone.
+                </p>
+            </div>
+
+            <!-- Interactive Digital Recreation of the Physical Business Card -->
+            <div class="max-w-3xl mx-auto rounded-3xl overflow-hidden shadow-2xl border border-slate-200 bg-white relative">
+                <!-- Top White Section of Card -->
+                <div class="p-6 sm:p-8 bg-gradient-to-br from-white via-slate-50 to-slate-100">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                        <!-- Globe Logo & Registration -->
+                        <div class="flex items-center gap-4">
+                            <div class="relative w-16 h-16 rounded-full bg-gradient-to-tr from-sky-600 to-sky-400 flex items-center justify-center text-white shadow-md">
+                                <i class="fa-solid fa-globe text-3xl"></i>
+                                <span class="absolute -top-2 right-0 bg-blue-900 text-white text-[10px] font-extrabold px-2 py-0.5 rounded shadow">SKY</span>
+                            </div>
+                            <div>
+                                <span class="text-xs font-bold text-slate-700 bg-slate-200/80 px-2.5 py-1 rounded-md">
+                                    Reg: No: {{ settings.registrationNo }}
+                                </span>
+                                <div class="mt-2 border-l-4 border-brand-red pl-2.5">
+                                    <div class="font-display font-bold text-brand-red text-base">Rasika Withanage</div>
+                                    <div class="text-xs font-semibold text-slate-700">Proprietor</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Title -->
+                        <div class="sm:text-right border-r-4 border-brand-red pr-3">
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-brand-red tracking-tight">
+                                SKY LANKA TOURS
+                            </h3>
+                            <p class="font-display font-extrabold text-lg sm:text-xl text-slate-900 tracking-wide">
+                                &amp; CAB SERVICE
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Red Ribbon Divider with 4 Vehicle Silhouettes -->
+                    <div class="mt-6 pt-4 border-t border-slate-200 grid grid-cols-4 gap-2 text-center">
+                        <div class="p-2 rounded-xl bg-white shadow-sm border border-slate-100">
+                            <i class="fa-solid fa-bus text-xl text-slate-800"></i>
+                            <div class="text-[11px] font-bold text-slate-700 mt-1">Luxury Bus</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white shadow-sm border border-slate-100">
+                            <i class="fa-solid fa-van-shuttle text-xl text-slate-800"></i>
+                            <div class="text-[11px] font-bold text-slate-700 mt-1">KDH Vans</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white shadow-sm border border-slate-100">
+                            <i class="fa-solid fa-car text-xl text-slate-800"></i>
+                            <div class="text-[11px] font-bold text-slate-700 mt-1">Executive Cars</div>
+                        </div>
+                        <div class="p-2 rounded-xl bg-white shadow-sm border border-slate-100">
+                            <i class="fa-solid fa-car-on text-xl text-brand-red"></i>
+                            <div class="text-[11px] font-bold text-slate-700 mt-1">VIP Wedding</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Red Diagonal Accent Bar -->
+                <div class="h-2.5 bg-gradient-to-r from-brand-navy via-brand-red to-brand-red"></div>
+
+                <!-- Dark Navy Bottom Section of Card -->
+                <div class="bg-brand-navy text-white p-6 sm:p-8">
+                    <div class="grid sm:grid-cols-12 gap-6 items-center">
+                        <!-- Left Email & Address -->
+                        <div class="sm:col-span-7 space-y-3 text-sm">
+                            {% if settings.email %}
+                            <a href="mailto:{{ settings.email }}" class="flex items-center gap-3 text-slate-200 hover:text-sky-400 transition break-all">
+                                <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope text-sky-400"></i>
+                                </span>
+                                <span>{{ settings.email }}</span>
+                            </a>
+                            {% endif %}
+                            {% if settings.address %}
+                            <div class="flex items-center gap-3 text-slate-200">
+                                <span class="w-8 h-8 rounded-lg bg-brand-red/20 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot text-brand-red"></i>
+                                </span>
+                                <span>{{ settings.address }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Right Phone Numbers -->
+                        <div class="sm:col-span-5 space-y-2 sm:border-l sm:border-slate-700 sm:pl-6">
+                            {% for phone in settings.phones %}
+                            <a href="{{ phone.tel }}" class="flex items-center gap-3 font-display font-bold text-lg hover:text-sky-400 transition">
+                                <i class="fa-solid fa-square-phone text-white text-xl"></i>
+                                <span>{{ phone.number }}</span>
+                            </a>
+                            {% endfor %}
+                            {% if settings.whatsapp %}
+                            <a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 font-display font-bold text-lg text-emerald-400 hover:text-emerald-300 transition">
+                                <i class="fa-brands fa-square-whatsapp text-emerald-400 text-xl"></i>
+                                <span>{{ settings.whatsappDisplay }}</span>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Bottom Sinhala Banner -->
+                    <div class="mt-6 pt-4 border-t border-slate-800 text-center">
+                        <p class="font-sinhala text-base sm:text-lg font-bold text-amber-300">
+                            ඔබගේ සියලුම ගමන් අවශ්‍යතාවයන් සදහා අපව අමතන්න
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copy Contact Details Action Bar -->
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+                <button type="button" id="copyContactBtn" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-5 py-3 rounded-xl flex items-center gap-2 shadow transition">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy All Contact Details</span>
+                </button>
+                {% if settings.email %}
+                <a href="mailto:{{ settings.email }}?subject=Vehicle%20Booking%20Inquiry%20-%20Sky%20Lanka%20Tours" 
+                   class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-5 py-3 rounded-xl flex items-center gap-2 transition">
+                    <i class="fa-solid fa-paper-plane text-brand-red"></i>
+                    <span>Email Rasika Withanage</span>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
